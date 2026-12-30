@@ -269,27 +269,21 @@ type Action = Arc<dyn Fn(&mut Guide, &mut Window, &mut Context<Guide>) + Send + 
 /// The rows that get a line of buttons above them.
 fn buttons(tour: &Arc<Tour>, index: usize, guide: &WeakEntity<Guide>) -> Vec<(u32, RenderBlock)> {
     let piece = &tour.pieces[index];
+    // The next piece comes early in the row, because a narrow pane cuts off the end.
     let mut top: Vec<(SharedString, Action)> = Vec::new();
+    let open = |index: usize| -> Action {
+        Arc::new(move |guide, window, cx| guide.open_piece(index, window, cx))
+    };
     if let Some(previous) = index.checked_sub(1) {
-        let label = format!("◀ {}", tour.pieces[previous].label());
-        top.push((
-            label.into(),
-            Arc::new(move |p, window, cx| p.open_piece(previous, window, cx)),
-        ));
+        top.push(("◀ Previous".into(), open(previous)));
+    }
+    if let Some(next) = tour.pieces.get(index + 1) {
+        let label = format!("Next: {}. {} ▶", next.n, next.title);
+        top.push((label.into(), open(index + 1)));
     }
     top.push(("☰ All pieces".into(), Arc::new(Guide::pick)));
     if piece.diff.is_some() {
-        top.push((
-            "⟳ Reset layout".into(),
-            Arc::new(move |p, window, cx| p.open_piece(index, window, cx)),
-        ));
-    }
-    if let Some(next) = tour.pieces.get(index + 1) {
-        let label = format!("{} ▶", next.label());
-        top.push((
-            label.into(),
-            Arc::new(move |p, window, cx| p.open_piece(index + 1, window, cx)),
-        ));
+        top.push(("⟳ Reset layout".into(), open(index)));
     }
 
     let ask =
@@ -330,7 +324,7 @@ fn render_buttons(
             .block_mouse_except_scroll()
             .h_full()
             .pl(cx.margins.gutter.full_width())
-            .gap_1()
+            .gap_3()
             .children(buttons.iter().enumerate().map(|(i, (label, action))| {
                 let (guide, action) = (guide.clone(), action.clone());
                 let id = ElementId::NamedInteger(
