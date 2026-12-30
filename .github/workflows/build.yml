@@ -119,7 +119,8 @@ jobs:
           jq -n --arg version "${version%-pre}+dev.$GITHUB_RUN_NUMBER.$ID" --arg url "$url" \
             --arg sha256 "$(sha256sum Walkabout-aarch64.dmg | cut -d ' ' -f 1)" \
             '{version: $version, url: $url, sha256: $sha256}' | tee macos-aarch64.json
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+          # Without --target: GitHub refuses a commit that is no longer the newest one.
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --latest \
             --title "Walkabout ${ZED#v} ($GITHUB_RUN_NUMBER)" \
             --notes "[Zed ${ZED#v}](https://github.com/zed-industries/zed/releases/tag/$ZED), modified on $(date -u +%F) by adding pull request walkthroughs. The changes are [in this repository](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA), and \`apply.py\` adds them to [Zed's source](https://github.com/zed-industries/zed/tree/$ZED)." \
             Walkabout-aarch64.dmg macos-aarch64.json
