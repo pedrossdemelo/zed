@@ -1,0 +1,21 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  PIECE 1 of 3 · The discount rule                     pseudo-Python, not real code
+# ════════════════════════════════════════════════════════════════════════════
+#  WHY   Shoppers can now type a code to pay less. This function works out
+#        the new price, and refuses codes that make no sense.
+# ────────────────────────────────────────────────────────────────────────────
+
+# ── discount: the price after a code ───── 🟢
+def discount(amount, percent):
+    if percent is not 0 to 100:        # nobody gets paid to shop
+        stop with an error
+    return amount, minus that percent  # 200 with 10% off is 180
+
+
+# ═══ ❓ YOUR TURN ═══════════════════════════════════════════════════════════
+#  A code takes 10% off a basket of 200. What does discount(200, 10)
+#  return?
+#
+#  (Take your best guess: wrong predictions are useful data. Or say "skip".)
+#  Answer in Claude Code, in your own words.
+# ════════════════════════════════════════════════════════════════════════════

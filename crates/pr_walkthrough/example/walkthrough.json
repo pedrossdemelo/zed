@@ -1,0 +1,235 @@
+{
+ "title": "Example: discount codes",
+ "repoRoot": "repo",
+ "files": {
+  "shop/price.py": {
+   "base": "base/price.pwpy",
+   "label": "price.py",
+   "short": "price"
+  },
+  "tests/test_price.py": {
+   "base": "base/test.pwpy",
+   "label": "test_price.py",
+   "short": "test"
+  }
+ },
+ "pieces": [
+  {
+   "n": 0,
+   "title": "Start here",
+   "file": "00-start-here.pwpy",
+   "diff": "shop/price.py",
+   "focus": {
+    "file": "shop/price.py",
+    "first": 4,
+    "last": 7
+   },
+   "refs": {
+    "16": {
+     "file": "shop/price.py",
+     "first": 4,
+     "last": 7
+    },
+    "19": {
+     "file": "tests/test_price.py",
+     "first": 4,
+     "last": 9
+    },
+    "24": {
+     "file": "shop/price.py",
+     "first": 4,
+     "last": 7
+    },
+    "28": {
+     "file": "tests/test_price.py",
+     "first": 4,
+     "last": 9
+    }
+   },
+   "sections": [
+    {
+     "start": 4,
+     "end": 5,
+     "name": "The product"
+    },
+    {
+     "start": 7,
+     "end": 8,
+     "name": "What this PR does"
+    },
+    {
+     "start": 10,
+     "end": 19,
+     "name": "The files"
+    },
+    {
+     "start": 23,
+     "end": 25,
+     "name": "The price"
+    },
+    {
+     "start": 27,
+     "end": 29,
+     "name": "The tests"
+    }
+   ],
+   "question": null,
+   "why": "What the PR does, and the files it changes."
+  },
+  {
+   "n": 1,
+   "title": "The discount rule",
+   "file": "01-discount-rule.pwpy",
+   "diff": "shop/price.py",
+   "focus": {
+    "file": "shop/price.py",
+    "first": 4,
+    "last": 7
+   },
+   "why": "Shoppers can now type a code to pay less. This function works out the new price, and refuses codes that make no sense.",
+   "refs": {
+    "8": {
+     "file": "shop/price.py",
+     "first": 4,
+     "last": 4
+    },
+    "9": {
+     "file": "shop/price.py",
+     "first": 5,
+     "last": 6
+    },
+    "10": {
+     "file": "shop/price.py",
+     "first": 6,
+     "last": 6
+    },
+    "11": {
+     "file": "shop/price.py",
+     "first": 7,
+     "last": 7
+    }
+   },
+   "sections": [
+    {
+     "start": 7,
+     "name": "discount: the price after a code",
+     "end": 11
+    }
+   ],
+   "question": {
+    "start": 14,
+    "end": 20
+   }
+  },
+  {
+   "n": 2,
+   "title": "The total uses it",
+   "file": "02-total.pwpy",
+   "diff": "shop/price.py",
+   "focus": {
+    "file": "shop/price.py",
+    "first": 10,
+    "last": 14
+   },
+   "why": "The basket adds up every item first. The discount comes off once, at the very end.",
+   "refs": {
+    "8": {
+     "file": "shop/price.py",
+     "first": 10,
+     "last": 10
+    },
+    "9": {
+     "file": "shop/price.py",
+     "first": 11,
+     "last": 13
+    },
+    "10": {
+     "file": "shop/price.py",
+     "first": 14,
+     "last": 14
+    },
+    "12": {
+     "file": "shop/price.py",
+     "first": 17,
+     "last": 17
+    },
+    "13": {
+     "file": "shop/price.py",
+     "first": 18,
+     "last": 18
+    }
+   },
+   "sections": [
+    {
+     "start": 7,
+     "name": "total: add up, then discount",
+     "end": 10
+    },
+    {
+     "start": 11,
+     "name": "label: what the shopper reads",
+     "end": 13
+    }
+   ],
+   "question": {
+    "start": 16,
+    "end": 22
+   }
+  },
+  {
+   "n": 3,
+   "title": "The tests",
+   "file": "03-tests.pwpy",
+   "diff": "tests/test_price.py",
+   "focus": {
+    "file": "tests/test_price.py",
+    "first": 4,
+    "last": 9
+   },
+   "why": "Two small examples, with numbers you can check in your head.",
+   "refs": {
+    "7": {
+     "file": "tests/test_price.py",
+     "first": 4,
+     "last": 4
+    },
+    "8": {
+     "file": "tests/test_price.py",
+     "first": 5,
+     "last": 5
+    },
+    "9": {
+     "file": "shop/price.py",
+     "first": 4,
+     "last": 7
+    },
+    "11": {
+     "file": "tests/test_price.py",
+     "first": 8,
+     "last": 8
+    },
+    "12": {
+     "file": "tests/test_price.py",
+     "first": 9,
+     "last": 9
+    }
+   },
+   "sections": [
+    {
+     "start": 6,
+     "name": "the discount",
+     "end": 9
+    },
+    {
+     "start": 10,
+     "name": "a basket without a code",
+     "end": 12
+    }
+   ],
+   "question": {
+    "start": 15,
+    "end": 20
+   }
+  }
+ ]
+}

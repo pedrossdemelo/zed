@@ -1,0 +1,33 @@
+# Zed's preview becomes the stable version a week later. Trying it now leaves a week to adapt.
+name: Early warning
+on:
+  schedule:
+    - cron: "41 3 * * 4"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    outputs:
+      zed: ${{ steps.zed.outputs.zed }}
+    steps:
+      - id: zed
+        run: echo "zed=$(gh api 'repos/zed-industries/zed/releases?per_page=30' --jq '[.[] | select(.prerelease)][0].tag_name')" | tee -a "$GITHUB_OUTPUT"
+  check:
+    needs: preview
+    uses: ./.github/workflows/check.yml
+    with:
+      zed: ${{ needs.preview.outputs.zed }}
+  report:
+    needs: [preview, check]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TITLE: The next Zed (${{ needs.preview.outputs.zed }}) needs a change here
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "It becomes stable in about a week. Until this is fixed, updates pause and the app keeps working. Details, $URL"

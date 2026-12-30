@@ -1,0 +1,21 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  PIECE 3 of 3 · The tests                             pseudo-Python, not real code
+# ════════════════════════════════════════════════════════════════════════════
+#  WHY   Two small examples, with numbers you can check in your head.
+# ────────────────────────────────────────────────────────────────────────────
+
+# ── the discount ───── 🟢
+def test_discount():
+    10% off 200 leaves 180
+    # this is the rule from piece 1
+# ── a basket without a code ───── 🟢
+def test_total_without_a_code():
+    two items at 5 still cost 10
+
+
+# ═══ ❓ YOUR TURN ═══════════════════════════════════════════════════════════
+#  Which case would you test next, and why?
+#
+#  (Take your best guess: wrong predictions are useful data. Or say "skip".)
+#  Answer in Claude Code, in your own words.
+# ════════════════════════════════════════════════════════════════════════════

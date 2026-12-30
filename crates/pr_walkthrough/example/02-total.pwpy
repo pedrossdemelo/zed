@@ -1,0 +1,23 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  PIECE 2 of 3 · The total uses it                     pseudo-Python, not real code
+# ════════════════════════════════════════════════════════════════════════════
+#  WHY   The basket adds up every item first. The discount comes off once, at
+#        the very end.
+# ────────────────────────────────────────────────────────────────────────────
+
+# ── total: add up, then discount ───── 🟡
+def total(items, percent=0):          # no code means 0% off
+    add up price times count, for every item
+    return discount(that sum, percent)
+# ── label: what the shopper reads ───── 🟡
+def label(items, percent=0):
+    return "2 items, 180 EUR"
+
+
+# ═══ ❓ YOUR TURN ═══════════════════════════════════════════════════════════
+#  Old code still calls total(items), without a percent. What happens to
+#  it?
+#
+#  (Take your best guess: wrong predictions are useful data. Or say "skip".)
+#  Answer in Claude Code, in your own words.
+# ════════════════════════════════════════════════════════════════════════════

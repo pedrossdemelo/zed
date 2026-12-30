@@ -1,0 +1,12 @@
+"""Prices for the basket page."""
+
+
+def total(items):
+    result = 0
+    for item in items:
+        result += item["price"] * item["count"]
+    return result
+
+
+def label(items):
+    return f"{len(items)} items, {total(items)} EUR"

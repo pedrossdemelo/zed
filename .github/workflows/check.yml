@@ -1,0 +1,37 @@
+# Adds the module to one version of Zed and runs its tests, and those of Zed's updater.
+name: Check
+on:
+  workflow_call:
+    inputs:
+      zed: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      zed: { description: "Zed version, such as v1.33.0", required: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zed-industries/zed
+          ref: ${{ inputs.zed }}
+          path: zed
+      - run: python3 apply.py zed
+      - name: Make room
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h / | tail -1
+      - name: Libraries
+        working-directory: zed
+        run: script/linux
+      - name: Test
+        working-directory: zed
+        env:
+          CARGO_INCREMENTAL: "0"
+          CARGO_PROFILE_DEV_DEBUG: "0"
+          CARGO_PROFILE_TEST_DEBUG: "0"
+        run: |
+          RUSTUP_TOOLCHAIN=$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)
+          export RUSTUP_TOOLCHAIN
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          cargo test -p pr_walkthrough -p auto_update

@@ -1,0 +1,30 @@
+# ════════════════════════════════════════════════════════════════════════════
+#  START HERE · what this PR does, and the 2 files it changes
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── The product ───────────────────────────────────────────────────────────────
+#  A small online shop. The basket page shows what you pay.
+
+# ── What this PR does ─────────────────────────────────────────────────────────
+#  Adds discount codes: 10 means 10% off the whole basket.
+
+# ── The 2 files, where they live ──────────────────────────────────────────────
+#  Click a file: its changes open on the left. The numbers are the steps below.
+#  +19 −4 lines, and 9 of them are tests.
+
+./
+├── shop/  # THE SHOP
+│   └── price.py      +10 −4    # 1. the discount rule
+│
+└── tests/
+    └── test_price.py NEW +9    # 2. two examples
+
+#  Now the same files, in the order the code runs:
+
+# ── Step 1. The price ─────────────────────────────────────────────────────────
+price.py                                  +10 −4     # pieces 1 to 3
+#    Works out the price after a discount code.
+
+# ── Step 2. The tests ─────────────────────────────────────────────────────────
+test_price.py                         NEW +9         # piece 3
+#    Checks one discount, and a basket without a code.
