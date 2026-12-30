@@ -31,7 +31,8 @@ Every six hours [a workflow](.github/workflows/build.yml) looks for a new stable
 The app checks for a release every hour, installs it in the background, and uses it after a restart. If a
 step fails, nothing is released: the app you have keeps working, and an issue says what has to be adapted.
 [Another workflow](.github/workflows/early-warning.yml) tries the preview of the next Zed a week ahead.
-Deleting a bad release brings everyone back to the one before.
+Deleting a bad release brings everyone back to the one before within an hour.
+Keep its tag: that is how the workflow knows not to build the same thing again.
 
 ## Good to know
 

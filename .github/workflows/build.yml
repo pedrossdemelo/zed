@@ -43,7 +43,10 @@ jobs:
           released=$(curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/macos-aarch64.json" | jq -r .version || true)
           build=true
           [ "${released##*.}" = "$id" ] && build=false
-          { echo "zed=$zed"; echo "id=$id"; echo "tag=$zed-$GITHUB_RUN_NUMBER"; echo "build=$build"; } | tee -a "$GITHUB_OUTPUT"
+          # A deleted release leaves its tag behind. Only building by hand makes that one again.
+          deleted=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$zed-" --jq "any(.[]; .ref | endswith(\"-${id:0:7}\"))")
+          [ "$deleted" = true ] && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ] && build=false
+          { echo "zed=$zed"; echo "id=$id"; echo "tag=$zed-$GITHUB_RUN_NUMBER-${id:0:7}"; echo "build=$build"; } | tee -a "$GITHUB_OUTPUT"
       - name: Keep the schedule on
         if: github.event_name == 'schedule'
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/enable"
