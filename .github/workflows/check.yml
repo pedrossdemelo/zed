@@ -1,5 +1,6 @@
 # Adds the module to one version of Zed and runs its tests, and those of Zed's updater.
 name: Check
+run-name: Zed ${{ inputs.zed }}
 on:
   workflow_call:
     inputs:
