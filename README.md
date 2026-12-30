@@ -26,7 +26,7 @@ Every six hours [a workflow](.github/workflows/build.yml) looks for a new stable
 1. adds [one module](crates/pr_walkthrough) and [a few small edits](apply.py) to Zed's source,
 2. runs the tests, which follow every link of the example in both directions,
 3. builds the app, starts it, opens a piece, and checks what is on screen,
-4. and only then releases it.
+4. and only then releases it. Then it installs the release before, and checks that it updates itself.
 
 The app checks for a release every hour, installs it in the background, and uses it after a restart. If a
 step fails, nothing is released: the app you have keeps working, and an issue says what has to be adapted.
