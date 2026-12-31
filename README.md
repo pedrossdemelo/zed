@@ -1,20 +1,22 @@
-<p align="center"><img src="icon/icon.svg" width="96" alt=""></p>
-<h1 align="center">Walkabout</h1>
-<p align="center">The Zed editor, plus guided walkthroughs of pull requests. It follows every Zed release by itself.</p>
+# Zed, with pull request walkthroughs
 
-A walkthrough splits a pull request into short pieces. The real diff is on the left, a few lines of
-plain pseudo-code on the right, and moving through one side lights up the matching lines on the other.
+[Zed](https://zed.dev) with one feature patched in: a pull request split into short pieces, with the real
+diff on the left and a few lines of plain pseudo-code on the right. Moving through one side lights up the
+matching lines on the other. Everything else is Zed, and it follows every Zed release by itself.
+
+This is an unofficial fork. Zed Industries doesn't make or support it, so please report problems
+[here](https://github.com/pedrossdemelo/zed/issues), not there.
 
 ## Install
 
-On a Mac with Apple silicon:
+On a Mac with Apple silicon, with Zed closed:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pedrossdemelo/walkabout/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/pedrossdemelo/zed/main/install.sh | bash
 ```
 
-After that it updates itself. It uses the settings, keys and extensions of your normal Zed, and has its
-own windows and history, so both can be open at the same time.
+It takes the place of the normal Zed, which goes to the Trash, and keeps your settings, extensions and open
+projects. To go back, install Zed from [zed.dev](https://zed.dev/download) again.
 
 Try it with `pr walkthrough: open example` in the command palette. To make walkthroughs of your own pull
 requests, use the [Claude Code skill](https://github.com/pedrossdemelo/pr-walkthrough-vscode#readme).
@@ -40,19 +42,18 @@ Keep its tag: that is how the workflow knows not to build the same thing again.
   with a browser has to be allowed under System Settings, Privacy & Security.
 - API keys that you enter in the app are kept in a file in its settings folder, not in the keychain.
 - Nothing is sent to Zed as usage data unless you turn it on.
+- `brew upgrade` leaves it alone, but `brew upgrade --greedy` and `brew upgrade zed` put the official one back.
 
 ## Working on it
 
 ```bash
-git clone --depth 1 --branch v1.33.0 https://github.com/zed-industries/zed
-python3 apply.py zed
-cd zed && cargo test -p pr_walkthrough
+git clone --depth 1 --branch v1.33.0 https://github.com/zed-industries/zed zed-source
+python3 apply.py zed-source
+cd zed-source && cargo test -p pr_walkthrough
 ```
 
 `bundle.sh` makes the app and `smoke-test.sh` tries it.
 
 ## License
 
-[GPL-3.0](LICENSE), like Zed. Walkabout is a modified version of [Zed](https://github.com/zed-industries/zed)
-and is not made, endorsed or supported by Zed Industries. Please report problems
-[here](https://github.com/pedrossdemelo/walkabout/issues), not there.
+[GPL-3.0](LICENSE), like Zed.

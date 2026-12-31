@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Installs an older release, leaves it running, and waits until it has replaced itself with the newest.
-# usage: update-test.sh OLDER_TAG NEWEST_TAG   (replaces /Applications/Walkabout.app)
+# usage: update-test.sh OLDER_TAG NEWEST_TAG   (replaces /Applications/Zed.app)
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 older=$1 newest=$2
-app=/Applications/Walkabout.app
+app=/Applications/Zed.app
 dir=$(mktemp -d)
 trap 'kill "$pid" 2> /dev/null || true; hdiutil detach -quiet "$dir/volume" 2> /dev/null || true' EXIT
 version() { /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist" 2> /dev/null || true; }
 
-curl -fsSL -o "$dir/app.dmg" "https://github.com/pedrossdemelo/walkabout/releases/download/$older/Walkabout-aarch64.dmg"
+curl -fsSL -o "$dir/app.dmg" "https://github.com/pedrossdemelo/zed/releases/download/$older/Zed-aarch64.dmg"
 hdiutil attach -quiet -nobrowse -readonly -mountpoint "$dir/volume" "$dir/app.dmg"
-rsync -a --delete "$dir/volume/Walkabout.app/" "$app/"
+rsync -a --delete "$dir/volume/Zed.app/" "$app/"
 hdiutil detach -quiet "$dir/volume"
 echo "installed $(version)"
 

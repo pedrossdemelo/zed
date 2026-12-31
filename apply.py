@@ -11,8 +11,8 @@ import shutil
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-NAME = "Walkabout"
-FEED = "https://github.com/pedrossdemelo/walkabout/releases/latest/download"
+REPO = "https://github.com/pedrossdemelo/zed"
+FEED = f"{REPO}/releases/latest/download"
 
 # (what it is for, file, what to find, what to put there: \g<0> is what was found)
 EDITS = [
@@ -34,8 +34,18 @@ EDITS = [
       "initialization_options": { "highlight": false, "lenses": false, "line_numbers": false },
     },
 '''),
-    ("the app has its own name", "crates/release_channel/src/lib.rs",
-     r'ReleaseChannel::Dev => "Zed Dev"', f'ReleaseChannel::Dev => "{NAME}"'),
+    # It is built as Zed's "Dev" channel, which can sign itself and tells two builds of one version apart.
+    # The next three make that look like the normal Zed.
+    ("the app is called Zed", "crates/release_channel/src/lib.rs",
+     r'ReleaseChannel::Dev => "Zed Dev"', 'ReleaseChannel::Dev => "Zed"'),
+    ("windows and history are the ones of the normal Zed", "crates/db/src/db.rs",
+     r'^        self\.dev_name\(\)\n', '''        match self {
+            ReleaseChannel::Dev => ReleaseChannel::Stable.dev_name(),
+            channel => channel.dev_name(),
+        }
+'''),
+    ("the icon is the one of the normal Zed", "crates/zed/src/zed.rs",
+     r'resources/app-icon-dev\.png', 'resources/app-icon.png'),
     ("the app looks for updates", "crates/release_channel/src/lib.rs",
      r'!matches!\(self, ReleaseChannel::Dev\)', 'true'),
     # Every release has an id of its own, and the newest release wins. Taking a bad one back is enough
@@ -65,7 +75,9 @@ EDITS = [
 # Nice to have: the build goes on without these.
 OPTIONAL = [
     ("release notes are the ones of this project", "crates/auto_update/src/auto_update.rs",
-     r'https://github.com/zed-industries/zed/commits/main/', 'https://github.com/pedrossdemelo/walkabout/releases/latest'),
+     r'https://github.com/zed-industries/zed/commits/main/', f'{REPO}/releases/latest'),
+    ("no menu item for people who work on Zed", "crates/zed/src/zed/app_menus.rs",
+     r'if ReleaseChannel::try_global\(cx\) == Some\(ReleaseChannel::Dev\)', 'if ReleaseChannel::try_global(cx) == Some(ReleaseChannel::Nightly)'),
     ("no usage data goes to Zed", "assets/settings/default.json",
      r'("telemetry": \{\n(?: +//.*\n)* +"diagnostics": )true(,\n(?: +//.*\n)* +"metrics": )true', '\\g<1>false\\g<2>false'),
 ] + [

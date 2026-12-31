@@ -38,7 +38,7 @@ jobs:
           zed=${ASKED:-$(gh api repos/zed-industries/zed/releases/latest --jq .tag_name)}
           [[ "$zed" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-pre)?$ ]] || { echo "not a Zed version: $zed"; exit 1; }
           # The same Zed with the same additions gives the same id.
-          ours=$(git ls-files -s crates icon apply.py bundle.sh LICENSE | sha1sum | cut -d ' ' -f 1)
+          ours=$(git ls-files -s crates apply.py bundle.sh LICENSE | sha1sum | cut -d ' ' -f 1)
           id=$(printf '%s %s' "$zed" "$ours" | sha1sum | cut -d ' ' -f 1)
           released=$(curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/macos-aarch64.json" | jq -r .version || true)
           build=true
@@ -97,11 +97,11 @@ jobs:
           cargo build --profile release-fast -p zed -p cli --features gpui_platform/runtime_shaders
       - run: ./bundle.sh zed "${{ needs.plan.outputs.tag }}" out
       - name: Try the app
-        run: ./smoke-test.sh out/image/Walkabout.app
+        run: ./smoke-test.sh out/image/Zed.app
       - uses: actions/upload-artifact@v4
         with:
           name: app
-          path: out/Walkabout-aarch64.dmg
+          path: out/Zed-aarch64.dmg
           compression-level: 0
 
   release:
@@ -117,16 +117,16 @@ jobs:
           ID: ${{ needs.plan.outputs.id }}
           TAG: ${{ needs.plan.outputs.tag }}
         run: |
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Walkabout-aarch64.dmg"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Zed-aarch64.dmg"
           version="${ZED#v}"
           jq -n --arg version "${version%-pre}+dev.$GITHUB_RUN_NUMBER.$ID" --arg url "$url" \
-            --arg sha256 "$(sha256sum Walkabout-aarch64.dmg | cut -d ' ' -f 1)" \
+            --arg sha256 "$(sha256sum Zed-aarch64.dmg | cut -d ' ' -f 1)" \
             '{version: $version, url: $url, sha256: $sha256}' | tee macos-aarch64.json
           # Without --target: GitHub refuses a commit that is no longer the newest one.
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --latest \
-            --title "Walkabout ${ZED#v} ($GITHUB_RUN_NUMBER)" \
+            --title "Zed ${ZED#v} ($GITHUB_RUN_NUMBER)" \
             --notes "[Zed ${ZED#v}](https://github.com/zed-industries/zed/releases/tag/$ZED), modified on $(date -u +%F) by adding pull request walkthroughs. The changes are [in this repository](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA), and \`apply.py\` adds them to [Zed's source](https://github.com/zed-industries/zed/tree/$ZED)." \
-            Walkabout-aarch64.dmg macos-aarch64.json
+            Zed-aarch64.dmg macos-aarch64.json
 
   # The way it reaches people: the release before this one has to turn itself into this one.
   update:
