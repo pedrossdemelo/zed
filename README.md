@@ -40,7 +40,8 @@ Keep its tag: that is how the workflow knows not to build the same thing again.
 
 - The app is not notarized by Apple. The installer above is not affected. A disk image that you download
   with a browser has to be allowed under System Settings, Privacy & Security.
-- API keys that you enter in the app are kept in a file in its settings folder, not in the keychain.
+- Sign in to your Zed account and enter your API keys once more: this app keeps them in a file in its settings
+  folder, not in the keychain.
 - Nothing is sent to Zed as usage data unless you turn it on.
 - `brew upgrade` leaves it alone, but `brew upgrade --greedy` and `brew upgrade zed` put the official one back.
 

@@ -78,6 +78,13 @@ OPTIONAL = [
      r'https://github.com/zed-industries/zed/commits/main/', f'{REPO}/releases/latest'),
     ("no menu item for people who work on Zed", "crates/zed/src/zed/app_menus.rs",
      r'if ReleaseChannel::try_global\(cx\) == Some\(ReleaseChannel::Dev\)', 'if ReleaseChannel::try_global(cx) == Some(ReleaseChannel::Nightly)'),
+    ("the history is not offered as one of another Zed", "crates/agent_ui/src/thread_import.rs",
+     r'^( +)&& \*channel != ReleaseChannel::Dev\n', '\\g<0>\\g<1>// The history of Stable is the one in use here.\n\\g<1>&& (current_channel, *channel) != (ReleaseChannel::Dev, ReleaseChannel::Stable)\n'),
+    ("settings for the normal Zed count here", "crates/settings/src/settings.rs",
+     r'\.get_by_key\(release_channel::RELEASE_CHANNEL\.dev_name\(\)\)', """.get_by_key(match *release_channel::RELEASE_CHANNEL {
+                release_channel::ReleaseChannel::Dev => release_channel::ReleaseChannel::Stable.dev_name(),
+                channel => channel.dev_name(),
+            })"""),
     ("no usage data goes to Zed", "assets/settings/default.json",
      r'("telemetry": \{\n(?: +//.*\n)* +"diagnostics": )true(,\n(?: +//.*\n)* +"metrics": )true', '\\g<1>false\\g<2>false'),
 ] + [
